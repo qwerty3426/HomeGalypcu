@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Підтримка — HomeGalypcu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --brand-green: #2CA766; 
+            --dark: #1A1A1A;
+            --white: #FFFFFF;
+            --light-bg: #F9F9F9;
+        }
+
+        body, html { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background: var(--white); color: var(--dark); }
+
+        /* --- ШАПКА (КОПІЯ ГОЛОВНОЇ) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: var(--white);
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-box { display: flex; align-items: center; text-decoration: none; }
+        .logo-text { font-size: 1.4em; font-weight: 800; color: var(--brand-green); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-weight: 600; 
+            font-size: 0.85em; 
+            text-transform: uppercase;
+        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--brand-green); }
+
+        .user-block { display: flex; align-items: center; gap: 15px; font-weight: 700; font-size: 0.9em; }
+        .user-block a { text-decoration: none; color: var(--dark); }
+        .btn-exit { color: #E74C3C !important; }
+
+        /* --- СЕКЦІЯ ПІДТРИМКИ --- */
+        .support-container {
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 0 40px;
+            text-align: center;
+        }
+
+        .support-container h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .support-container p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 50px;
+        }
+
+        /* --- ФОРМА --- */
+        .support-form {
+            background: var(--light-bg);
+            padding: 50px;
+            border-radius: 2px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .form-group { margin-bottom: 25px; }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1em;
+            box-sizing: border-box;
+            background: white;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--brand-green);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--brand-green);
+            color: white;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #248a54;
+        }
+
+        .contact-info {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-card {
+            padding: 20px;
+        }
+
+        .info-card span {
+            display: block;
+            color: var(--brand-green);
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'home' %}" class="logo-box">
+            <span class="logo-text">HomeGalypcu</span>
+        </a>
+
+        <nav class="nav-menu">
+            <a href="{% url 'home' %}">Наші проєкти</a>
+            <a href="#">Комерція</a>
+            <a href="#">Про компанію</a>
+            <a href="{% url 'support' %}" class="active">Контакти</a>
+        </nav>
+
+        <div class="user-block">
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}">{{ user.username }}</a>
+                <a href="{% url 'logout' %}" class="btn-exit">Вийти</a>
+            {% else %}
+                <a href="{% url 'login' %}">Увійти</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="support-container">
+        <h1>Служба підтримки</h1>
+        <p>Маєте запитання? Напишіть нам, і ми відповімо протягом години.</p>
+
+        <form class="support-form" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Тема звернення</label>
+                <input type="text" name="subject" placeholder="Наприклад: Питання по ЖК Drive City" required>
+            </div>
+
+            <div class="form-group">
+                <label>Ваше повідомлення</label>
+                <textarea name="message" rows="6" placeholder="Опишіть ваше питання детально..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Відправити запит</button>
+        </form>
+
+        <div class="contact-info">
+            <div class="info-card">
+                <span>Телефон</span>
+                +38 (097) 100-10-97
+            </div>
+            <div class="info-card">
+                <span>Email</span>
+                info@homegalypcu.ua
+            </div>
+            <div class="info-card">
+                <span>Офіс</span>
+                м. Рівне, вул. Соборна
+            </div>
+        </div>
+    </main>
+
+    <footer style="background:#f4f4f4; padding:40px; text-align:center; font-size:0.9em; color:#888;">
+        © 2026 HomeGalypcu. Побудовано для людей.
+    </footer>
+
+</body>
+</html>

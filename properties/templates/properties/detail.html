@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ property.title }} — Деталі</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --brand-green: #2CA766; --dark: #1A1A1A; }
+        body { font-family: 'Montserrat', sans-serif; margin: 0; background: #f9f9f9; }
+        
+        .hero-detail { height: 50vh; background: url('{{ property.image.url }}') center/cover; }
+        .container { max-width: 1100px; margin: -50px auto 50px; background: white; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        
+        h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .address { color: #777; margin-bottom: 30px; display: flex; align-items: center; gap: 5px; }
+
+        .apartment-table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        .apartment-table th { text-align: left; padding: 15px; background: #f4f4f4; text-transform: uppercase; font-size: 0.8em; }
+        .apartment-table td { padding: 20px 15px; border-bottom: 1px solid #eee; }
+
+        .btn-book { 
+            background: var(--brand-green); color: white; border: none; padding: 10px 20px; 
+            font-weight: 700; cursor: pointer; text-transform: uppercase; font-size: 0.8em; 
+        }
+        .btn-book:disabled { background: #ccc; cursor: not-allowed; }
+        .status-badge { padding: 5px 10px; border-radius: 3px; font-size: 0.7em; font-weight: 800; }
+        .available { background: #e8f5e9; color: #2e7d32; }
+        .sold { background: #ffebee; color: #c62828; }
+    </style>
+</head>
+<body>
+
+<div class="hero-detail"></div>
+
+<div class="container">
+    <a href="{% url 'home' %}" style="text-decoration:none; color:var(--brand-green); font-weight:700;">← Назад до проектів</a>
+    <h1>{{ property.title }}</h1>
+    <div class="address">{{ property.address }}</div>
+    
+    <p>{{ property.description }}</p>
+
+    <h3>Виберіть планування:</h3>
+    <div style="background: #f4f4f4; padding: 20px; margin-bottom: 20px;">
+        <form method="GET" style="display: flex; gap: 20px; align-items: center;">
+            <div>
+                <label><strong>Кімнат:</strong></label>
+                <select name="rooms" style="padding: 8px; border: 1px solid #ddd;">
+                    <option value="">Всі</option>
+                    <option value="1" {% if request.GET.rooms == '1' %}selected{% endif %}>1-кімнатні</option>
+                    <option value="2" {% if request.GET.rooms == '2' %}selected{% endif %}>2-кімнатні</option>
+                    <option value="3" {% if request.GET.rooms == '3' %}selected{% endif %}>3-кімнатні</option>
+                    <option value="4" {% if request.GET.rooms == '4' %}selected{% endif %}>4-кімнатні</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-book" style="padding: 8px 20px;">Застосувати фільтр</button>
+        </form>
+    </div>
+    <table class="apartment-table">
+        <thead>
+            <tr>
+                <th>№ Кв.</th>
+                <th>Кімнат</th>
+                <th>Площа</th>
+                <th>Поверх</th>
+                <th>Ціна</th>
+                <th>Статус</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for apt in apartments %}
+            <tr>
+                <td><strong>{{ apt.number }}</strong></td>
+                <td>{{ apt.rooms }}</td>
+                <td>{{ apt.area }} м²</td>
+                <td>{{ apt.floor }}</td>
+                <td>{{ apt.price }} ₴</td>
+                <td>
+                    {% if apt.is_available %}
+                        <span class="status-badge available">Вільна</span>
+                    {% else %}
+                        <span class="status-badge sold">Зайнята</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="{% url 'book_apartment' apt.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-book" {% if not apt.is_available %}disabled{% endif %}>
+                            {% if apt.is_available %}Забронювати{% else %}Продано{% endif %}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

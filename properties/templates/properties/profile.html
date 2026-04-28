@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль - HomeGalypcu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        :root { --bg-main: #121418; --bg-card: #1E2228; --accent: #CFA968; --text-main: #F3F4F6; --text-muted: #9CA3AF; --border: #2D333B; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-main); color: var(--text-main); margin: 0; padding: 0; }
+        header { background-color: #0B0C10; border-bottom: 1px solid var(--border); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5em; font-weight: 800; text-decoration: none; color: white; letter-spacing: 2px; text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        .top-nav { display: flex; gap: 30px; align-items: center; }
+        .top-nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .top-nav a:hover, .top-nav a.active { color: var(--accent); }
+        
+        .profile-container { max-width: 1000px; margin: 60px auto; display: grid; grid-template-columns: 1fr 2fr; gap: 30px; padding: 0 20px; }
+        .user-card { background: var(--bg-card); border: 1px solid var(--border); padding: 40px 30px; text-align: center; }
+        .avatar { width: 100px; height: 100px; border: 2px solid var(--accent); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5em; font-weight: 800; color: var(--accent); }
+        .username { font-size: 1.5em; font-weight: 700; margin-bottom: 5px; color: white; }
+        .role { color: var(--text-muted); font-size: 0.75em; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .stats-card { background: var(--bg-card); border: 1px solid var(--border); padding: 40px; }
+        .stats-card h3 { margin-top: 0; color: white; font-size: 1.2em; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .stat-row { display: flex; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--border); font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-value { font-weight: 700; color: var(--accent); }
+        .placeholder-box { border: 1px dashed var(--border); padding: 40px; text-align: center; color: var(--text-muted); margin-top: 20px; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="logo">Home<span>Galypcu</span></a>
+        <nav class="top-nav">
+            <a href="{% url 'home' %}">Каталог</a>
+            <a href="{% url 'office' %}">Офіс</a>
+            <a href="{% url 'support' %}">Підтримка</a>
+            <a href="{% url 'profile' %}" class="active">{{ user.username }}</a>
+            <a href="{% url 'logout' %}" style="color: #EF4444;">Вийти</a>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <div class="user-card">
+            <div class="avatar">{{ user.username|make_list|first|upper }}</div>
+            <div class="username">{{ user.username }}</div>
+            <div class="role">Клієнт</div>
+        </div>
+        <div class="stats-card">
+            <h3>Інформація</h3>
+            <div class="stat-row">
+                <span>Ваші відгуки</span>
+                <span class="stat-value">0</span>
+            </div>
+            <div class="stat-row">
+                <span>Дата реєстрації</span>
+                <span class="stat-value">{{ user.date_joined|date:"d.m.Y" }}</span>
+            </div>
+            <h3 style="margin-top: 40px;">Збережене</h3>
+            <div class="placeholder-box">Немає збережених об'єктів</div>
+        </div>
+    </div>
+</body>
+</html>

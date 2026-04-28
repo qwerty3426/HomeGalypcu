@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeGalypcu — Головна</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --brand-green: #2CA766; 
+            --dark: #1A1A1A;
+            --white: #FFFFFF;
+        }
+
+        body, html { margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; background: var(--white); overflow-x: hidden; }
+
+        /* --- ІДЕАЛЬНА ШАПКА --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: var(--white);
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-box { display: flex; align-items: center; text-decoration: none; }
+        .logo-text { font-size: 1.4em; font-weight: 800; color: var(--brand-green); text-transform: uppercase; letter-spacing: 1px; }
+        
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            /* Фіксуємо меню рівно по центру, щоб не наповзало на лого */
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a { 
+            text-decoration: none; 
+            color: var(--dark); 
+            font-weight: 600; 
+            font-size: 0.85em; 
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .nav-menu a:hover { color: var(--brand-green); }
+
+        .user-block { display: flex; align-items: center; gap: 15px; font-weight: 700; font-size: 0.9em; }
+        .user-block a { text-decoration: none; color: var(--dark); }
+        .btn-exit { color: #E74C3C !important; }
+
+        /* --- БАНЕР --- */
+        .main-hero {
+            width: 100%;
+            height: 65vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-hero h1 { color: white; font-size: 4em; font-weight: 800; text-transform: uppercase; text-align: center; }
+
+        /* --- СІТКА ЖК --- */
+        .container { max-width: 1300px; margin: 60px auto; padding: 0 40px; }
+        .section-title { font-size: 2.5em; font-weight: 800; margin-bottom: 40px; }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 50px 30px;
+        }
+
+        .card { text-decoration: none; color: inherit; display: block; }
+        .img-container {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+            background: #f4f4f4;
+        }
+        .img-container img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        .card:hover img { transform: scale(1.03); }
+
+        /* ВИПРАВЛЕНІ ПЛАШКИ */
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            background: var(--brand-green);
+            color: white;
+            padding: 10px 20px;
+            font-size: 0.75em;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .badge-yellow { background: #FF9F00; }
+
+        .card-info { padding: 20px 0; }
+        .card-info h3 { margin: 0; font-size: 1.8em; font-weight: 700; }
+        .card-info p { color: #666; margin: 8px 0 15px 0; font-size: 1.05em; }
+
+        .build-status { color: #FF9F00; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="{% url 'home' %}" class="logo-box">
+            <span class="logo-text">HomeGalypcu</span>
+        </a>
+
+       <nav class="nav-menu">
+    <a href="{% url 'home' %}">Наші проєкти</a>
+    <a href="{% url 'commerce' %}">Комерція</a>
+    <a href="{% url 'about' %}">Про компанію</a>
+    <a href="{% url 'support' %}">Контакти</a>
+</nav>
+
+        <div class="user-block">
+            {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}">{{ user.username }}</a>
+                <a href="{% url 'logout' %}" class="btn-exit">Вийти</a>
+            {% else %}
+                <a href="{% url 'login' %}">Увійти</a>
+                <a href="{% url 'register' %}" style="background:var(--brand-green); color:white; padding:8px 15px;">Реєстрація</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <section class="main-hero">
+        <h1>Будуємо майбутнє разом</h1>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Наші проєкти</h2>
+
+        <div class="projects-grid">
+            <a href="#" class="card">
+                <div class="img-container">
+                    <div class="status-badge">Відкриття першої черги</div>
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000" alt="ЖК">
+                </div>
+                <div class="card-info">
+                    <h3>ЖК "DRIVE CITY"</h3>
+                    <p>вул. Захисників Маріуполя, 12</p>
+                    <div class="build-status"><span class="material-symbols-outlined">construction</span> Розпочато будівництво</div>
+                </div>
+            </a>
+
+            <a href="#" class="card">
+                <div class="img-container">
+                    <div class="status-badge badge-yellow">Найкраща ціна</div>
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1000" alt="ЖК">
+                </div>
+                <div class="card-info">
+                    <h3>ЖК "PERFECT CITY"</h3>
+                    <p>вул. Червонія, 28</p>
+                    <div class="build-status"><span class="material-symbols-outlined">home_work</span> Триває будівництво</div>
+                </div>
+            </a>
+
+            {% for prop in properties %}
+            <a href="{% url 'detail' prop.id %}" class="card">
+                <div class="img-container">
+                    <div class="status-badge">Актуально</div>
+                    {% if prop.image %}
+                        <img src="{{ prop.image.url }}" alt="{{ prop.title }}">
+                    {% else %}
+                        <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?q=80&w=1000" alt="HomeGalypcu">
+                    {% endif %}
+                </div>
+                <div class="card-info">
+                    <h3>{{ prop.title }}</h3>
+                    <p>{{ prop.address }}</p>
+                    <div class="build-status" style="color:var(--brand-green);">
+                        <span class="material-symbols-outlined">verified</span> Перевірений об'єкт
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer style="background:#1a1a1a; color:white; padding:60px 50px; text-align:center;">
+        <p>© 2026 HomeGalypcu. Всі права захищені.</p>
+    </footer>
+
+</body>
+</html>

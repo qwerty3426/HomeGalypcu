@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Реєстрація - HomeGalypcu</title>
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #f4f7f6; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .auth-container { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); width: 100%; max-width: 400px; text-align: center; }
+        h2 { color: #3e5f5a; margin-top: 0; }
+        form { display: flex; flex-direction: column; gap: 15px; text-align: left; }
+        input { padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 1em; }
+        .btn { padding: 12px; background-color: #e07a5f; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        .btn:hover { background-color: #c9654c; }
+        .link { display: block; margin-top: 15px; color: #5a7d7c; text-decoration: none; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Реєстрація</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Створити акаунт</button>
+        </form>
+        <a href="{% url 'login' %}" class="link">Вже маєте акаунт? Увійти</a>
+        <a href="{% url 'home' %}" class="link" style="color: #888;">← На головну</a>
+    </div>
+</body>
+</html>

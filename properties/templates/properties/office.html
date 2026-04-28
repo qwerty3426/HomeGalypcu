@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Офіс - HomeGalypcu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        :root { --bg-main: #121418; --bg-card: #1E2228; --accent: #CFA968; --text-main: #F3F4F6; --text-muted: #9CA3AF; --border: #2D333B; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-main); color: var(--text-main); margin: 0; padding: 0; }
+        header { background-color: #0B0C10; border-bottom: 1px solid var(--border); padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5em; font-weight: 800; text-decoration: none; color: white; letter-spacing: 2px; text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        .top-nav { display: flex; gap: 30px; align-items: center; }
+        .top-nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        .top-nav a:hover, .top-nav a.active { color: var(--accent); }
+
+        .office-hero { text-align: center; padding: 80px 20px; border-bottom: 1px solid var(--border); background: #0B0C10; }
+        .office-hero h1 { font-size: 2.5em; margin: 0 0 15px 0; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+        .office-hero p { color: var(--text-muted); font-size: 1em; text-transform: uppercase; letter-spacing: 1px; }
+
+        .info-container { max-width: 1000px; margin: 60px auto; display: flex; gap: 30px; padding: 0 20px; flex-wrap: wrap; }
+        .info-card { background: var(--bg-card); border: 1px solid var(--border); padding: 40px; flex: 1; min-width: 300px; }
+        .card-title { color: var(--accent); font-size: 0.75em; text-transform: uppercase; font-weight: 700; letter-spacing: 2px; margin-bottom: 15px; display: block; }
+        .card-value { font-size: 1.3em; color: white; font-weight: 600; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}" class="logo">Home<span>Galypcu</span></a>
+        <nav class="top-nav">
+            <a href="{% url 'home' %}">Каталог</a>
+            <a href="{% url 'office' %}" class="active">Офіс</a>
+            <a href="{% url 'support' %}">Підтримка</a>
+            <a href="{% url 'profile' %}">{{ user.username }}</a>
+            <a href="{% url 'logout' %}" style="color: #EF4444;">Вийти</a>
+        </nav>
+    </header>
+
+    <div class="office-hero">
+        <h1>Центральний офіс</h1>
+        <p>Місце для укладання надійних угод</p>
+    </div>
+
+    <div class="info-container">
+        <div class="info-card">
+            <span class="card-title">Адреса</span>
+            <div class="card-value">м. Київ,<br>вул. Хрещатик, 1</div>
+        </div>
+        <div class="info-card">
+            <span class="card-title">Графік прийому</span>
+            <div class="card-value">Пн-Пт: 10:00 - 19:00<br>Сб-Нд: За попереднім записом</div>
+        </div>
+    </div>
+</body>
+</html>
